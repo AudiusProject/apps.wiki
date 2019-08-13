@@ -7,9 +7,9 @@ This repository has all the pieces that make and support the audius protocol inc
 | Service                                                        | Description                                                                                       
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------
 | [`creator-node`](Creator-Node-‐-Architecture)                  | Maintains the availability of users' content on IPFS including user metadata, images, and audio content
-| [`discovery-provider`](discovery-provider)      | Indexes and stores the contents of the audius contracts on the ethereum blockchain for clients to query via an API
-| [`identity-service`](identity-service)          | Stores encrypted auth ciphertexts, does Twitter oauth and relays transactions on behalf of users
-| [`content-service`](content-service)            | Monitors Audius activity and intelligently caches content to increase availability
+| [`discovery-provider`](Discovery-Provider--‐-Architecture)      | Indexes and stores the contents of the audius contracts on the ethereum blockchain for clients to query via an API
+| [`identity-service`](Identity-Service)          | Stores encrypted auth ciphertexts, does Twitter oauth and relays transactions on behalf of users
+| [`content-service`](Content-Service)            | Monitors Audius activity and intelligently caches content to increase availability
 
 ### Audius Smart Contracts & Libs
 
