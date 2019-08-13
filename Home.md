@@ -8,7 +8,7 @@ If you are interested in operating a service, check out our [`staking resources`
 
 ### Audius High-level Architecture
 
-![Audius System Architecture](/architecture.png)
+![Audius System Architecture](architecture.png)
 
 Audius consists of three demographics of users: content creators, listeners, and service
 providers.
