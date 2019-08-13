@@ -1,6 +1,6 @@
 Audius is a decentralized, community-owned and artist-controlled music-sharing protocol. Audius provides a blockchain-based alternative to SoundCloud to help artists publish and monetize their work and distribute it directly to fans.
 
-Audius gives everyone the freedom to share, monetize, and listen to any audio.
+The mission of the project is to give everyone the freedom to share, monetize, and listen to any audio.
 
 This repository has all the pieces that make and support the audius protocol including smart contracts, services and other libraries.
 
