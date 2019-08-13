@@ -1,6 +1,27 @@
-Audius is working to create a fully decentralized community of artists, developers, and listeners collaborating to share and defend the world’s music.
+Audius is a decentralized, community-owned and artist-controlled music-sharing protocol. Audius provides a blockchain-based alternative to SoundCloud to help artists publish and monetize their work and distribute it directly to fans.
+
+Audius gives everyone the freedom to share, monetize, and listen to any audio.
 
 This repository has all the pieces that make and support the audius protocol including smart contracts, services and other libraries.
+
+If you are interested in operating a service, check out our [`staking resources`](Staking-Resources) section. If you're interested in contributing to the Audius protocol, explore the code below!
+
+### Audius High-level Architecture
+
+![Audius System Architecture](/architecture.png)
+
+Audius consists of three demographics of users: content creators, listeners, and service
+providers.
+
+Service providers can provide one or more of the following services by staking Audius
+tokens and registering their service:
+* Discovery service (host an endpoint with SSL support and register endpoint with stake)
+* Creator node (host an endpoint with SSL support and register endpoint with stake)
+* Content service (host an IPFS service register service with stake) (coming soon!)
+* Arbitration (register yourself as an arbitrator to vote on cases when chosen) (coming soon!)
+
+In the above diagram, creators can either run a creator node themselves or use one of the
+network-registered creator nodes.
 
 ### Audius Services
 
