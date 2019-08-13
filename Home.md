@@ -23,6 +23,8 @@ tokens and registering their service:
 In the above diagram, creators can either run a creator node themselves or use one of the
 network-registered creator nodes.
 
+For more details on the Audius architecture, see the [Audius protocol whitepaper](https://whitepaper.audius.co).
+
 ### Audius Services
 
 | Service                                                        | Description                                                                                       
