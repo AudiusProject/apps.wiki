@@ -2,7 +2,7 @@
 
 The Audius Discovery Provider is used by entities within the audius network to query the state of the network. Providers run as an always on service, monitoring the blockchain and indexing relevant events e.g. new creators, new tracks, new playlists. 
 
-[github repository](https://github.com/AudiusProject/audius-protocol/tree/master/discovery-provider)
+[Github repository](https://github.com/AudiusProject/audius-protocol/tree/master/discovery-provider)
 
 Design Goals
 
@@ -77,4 +77,4 @@ So, let us take an example: given a task interval of 10s, a single ‘indexing_t
 
 ## **Overview Diagram -**
 
-![](uODXQldISaMB9e4HuRfiCNS4-da9afefa-01b9-421e-9916-77ecec6c33fa.png)
+![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/da9afefa-01b9-421e-9916-77ecec6c33fa/uODXQldISaMB9e4HuRfiCNS4.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAT73L2G45DBFX53PY%2F20190814%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20190814T135625Z&X-Amz-Expires=86400&X-Amz-Security-Token=AgoJb3JpZ2luX2VjEHgaCXVzLXdlc3QtMiJIMEYCIQCJe04C5bZ8qe5GkZPZ3ostVUxJ%2Fb5o80T%2B4jvoW5ZfJwIhAPGODzvoRLTZrZo0KYU5yJNdMkARagbDkWcqkTkVm9RVKtoDCBEQABoMMjc0NTY3MTQ5MzcwIgw5puQArXP1BhRBeNsqtwOMiUlZ1sGxdWYKTtcQJbwXHzDXg7WfJfEF83i%2FW8zwWLj4pgeENPvqLXa%2BhvGgLUBY2i0c4zA2KLZy%2F2h9sVOvQApiCmwGShr%2FK5%2BBOBEcJD33lXI3vA92YDCXiDuefYFUQ4iiiTSoysM67h3I0ZWuU32wMDFkFXD9GWx5pIlMjApiQ8JnkZcjktPxM7GpBm%2FQprRDXU2jLe%2Bj3ab9sT5AfRHxlhbJZ2HjJrI4I%2BnXPBRgKaQ0jkfylb2hzorMFqK1WnOOwWt%2FFCWcAFazqrkKJFWsvq1SS%2FgwscamC%2BXLh33WHPX6nKhwc3lv%2BHSmoDRG0Aq62GiJSvGQA47Yhvg%2B1%2BPDMhCWBsiQWxIfZ3eswmtTuSOjvisZiRaLGjJ4MYmiGacJ2MznzyPMnIp0mMTqaTEdVEMtPiX1QACz9vfKExo3KwBBgs%2FGUGSi8jKNg97adta0i4PldyeITVusJ0qk4gTeNZ8qv2oJLkZgGji1Dyh8vdq3kAO4ob7hmHCoSQWg4pprXcH%2FeU9L9RKyevLC%2FHYLGuWqgaTtZtyq1fGmO1d8CapF22LZA9brWmpw32gA7Y%2BBJJnpMPHxzuoFOrMBMfezigX2Ram5VEaKHFQJKxZE8vBd3RsAanunGkCU0GeIuswk9IyPFRETciCgqWOY8SqcmRz6zTxtACfz3DiCF555OW9RmjH1Gl8EiUrxzyAtBGZmk8%2FazwE9LEZ7pkHVn4W%2FotqBhyTHUimlXoqrcS4AF%2BFXtEILyjNCvuXkl4o0ddlW92h87X1zCeM4mDOg79oxf5TcfBr2B8qyiVAuNGc6eN7lNj6TZrxrbFqVtqOU6Jw%3D&X-Amz-Signature=5bf61c8ed721ff54b8590276ef6416ba6b7eb3d8f386321d4c7355407d63a5b3&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22uODXQldISaMB9e4HuRfiCNS4.png%22)
