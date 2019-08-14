@@ -11,18 +11,18 @@ Production: [discoveryprovider.audius.co](https://discoveryprovider.audius.co)
 # Table of Contents
 - [Up and Running](#up-and-running)
   - [Service Dependencies](#service-dependencies)
-  - [Docker Compose](#docker-compose)
-  - [Docker](#docker)
-    - [Environment Variables](#environment-variables)
-    - [Docker for Local Dev](#docker-for-local-dev)
+  - [Environment Variables](#environment-variables)
   - [Available Images](#available-images)
     - [Official image (stable and tested)](#official-image-(stable-and-tested))
     - [Latest Release Image](#latest-release-image)
     - [Specific Release Image](#specific-release-image)
     - [Discovering existing releases](#discovering-existing-releases)
-- [Overview](#overview)
-    - [Developing](#developing)
-    - [Tests](#tests)
+- [Running for development](#running-for-development)
+  - [Docker Compose](#docker-compose)
+  - [Flask](#flask)
+  - [Celery/Redis](#celeryredis)
+  - [Postgres](#postgres)
+- [Tests](#tests)
 
 # Up and Running 
 
@@ -34,30 +34,14 @@ The Discovery Provider depends on external services to run:
 * [Celery](http://www.celeryproject.org/): A distributed task queue
 * [Ethereum](Ethereum): A blockchain-based distributed computing platform and operating system featuring smart contract functionality. 
 
-## Docker Compose
-[Docker Compose](https://docs.docker.com/compose/) is used for a bit more automated management of the service dependencies.  
-**Make sure you have Docker and Docker-compose installed and operational.**
+You will need to have Docker and Docker Compose in order to run the discovery provider. For development purposes, see the [running for development](#running-for-development) section below. For production, a single built container which has all dependencies installed ready to run the webserver, celery beat and celery worker is available on Dockerhub. An example Kubernetes manifest file is also available to show an example of how to run this container. 
 
-NOTE: [ganache](http://truffleframework.com/ganache), 
-a personal blockchain for ethereum dev, is required for development. The `contracts` library is used 
-to migrate the contracts on the local ganache. Run `./scripts/setup.sh` to run a local ganache and 
-migrate the contacts before running the following docker-compose script. 
+## Environment Variables 
 
-To run the application along with its service dependencies, run 
-```
-docker-compose -f docker-compose/docker-compose.yml up
-```
-
-*In development, it may be useful to use the `--build` flag to rebuild changes.*
-
-## Docker
-The Audius Discovery Provider is an fuild, evolving FOSS project. The application is dockerized for the ease of development and deployment of our user community. To use these images you will need to have Docker installed and operational.
-
-### Environment Variables 
-
-Variables listed in [`default-config.ini`]() can also be overridden via  environment variables
+Variables listed in `default-config.ini` can also be overridden via environment variables. All variables in `default-config.ini` are constructed with the pattern `audius_<section>_<property>`.
 
 The environment variables take the highest priority then `default-config.ini`
+
 
 **audius_discprov_start_block** `Default: 0x0`  
 The block address the discovery provider starts indexing on
@@ -108,10 +92,10 @@ Check the [flask config docs](https://flask.palletsprojects.com/en/1.1.x/config/
 If it is not specified, then the default value of `false` will be used.
 
 **audius_web3_host**  `Default: localhost`  
-This optional environment variable is used in conjunction with `audius_web3_posrt` to connect the application 
+This optional environment variable is used in conjunction with `audius_web3_port` to connect the application 
 to web3. If it is not specified, then the default value of `localhost` will be used.
 
-**audius_web3_posrt**  `Default: 8545`  
+**audius_web3_port**  `Default: 8545`  
 This optional environment variable is used in conjunction with `audius_web3_host` to connect the application with a 
 web3 client. If it is not specified, then the default port of `8545` will be used.
 
@@ -161,14 +145,45 @@ The private key of the service provider running this service
 **WAIT_HOSTS**  `Default: 0.0.0.0:5432,0.0.0.0:6379`  
 This optional environment variable is used to define the host:port pairs that the application waits for TCP port connection to before starting. The wait script uses these env vars. If not declared, the script executes without waiting.
 
-### Docker for local dev
+## Available Images
 
-**WIP and Not Tested**  
-The external services (redis, postgres, ganache, celery & ipfs) must be running and 
-accessible for the discovery provider application to function. 
-The following commands instantiate each service dependency and the discovery provider. 
-If a service dependency is already running, its setup can be skipped with the 
-host and port correctly passed to the discovery provider. 
+## Official image (stable and tested)
+The Official Docker Image Repository is where Audius' official, stable image is maintained.
+
+```
+docker pull audius/discovery-provider
+```
+
+## Latest Release Image
+This is an image released from the latest master branch.
+
+```
+docker pull audius/discovery-provider:latest
+```
+
+## Specific Release Image
+This is an image with an associated with a release build that has been published to the audius docker repository. Check the [release notes](https://github.com/AudiusProject/audius-monorepo/releases) for details on each version.
+
+```
+docker pull audius/discovery-provider:X.X.X
+```
+
+## Discovering existing releases
+You can select the release you need from our GitHub Release Page. 
+
+
+# Running for development
+
+The external services (redis, postgres, ganache, celery & ipfs) must be running and accessible for the discovery provider application to function. The following commands start each service dependency and the discovery provider. If a service dependency is already running, its setup can be skipped with the host and port correctly passed to the discovery provider. 
+
+NOTE: [ganache](http://truffleframework.com/ganache) is required to be run either locally or with a third party connection for development. The `contracts` library is used to migrate the contracts on the local ganache. Run `./scripts/setup.sh` to run a local ganache and migrate the contacts before running the following docker-compose script. 
+
+[IPFS](http://ipfs.io) is also required to be run locally or have an external connection that can be used. A docker-compose.ipfs.yml file is included to start this container locally for convenience, and it must be run before other discovery provider processes can be run.
+```
+$ pwd
+.../audius-protocol/discovery-provider/
+$ docker-compose -f docker-compose.ipfs.yml up -d
+```
 
 *A docker network is recommended to isolate the container ports, but the ports are forwarded to the host network for debugging*
 
@@ -222,43 +237,20 @@ docker run -d --net-host \
     audius/discovery-provider
 ```
 
-## Available Images
+### Docker Compose
 
-## Official image (stable and tested)
-The Official Docker Image Repository is where Audius' official, stable image is maintained.
+[Docker Compose](https://docs.docker.com/compose/) is used for a bit more automated management of the service dependencies.  
+**Make sure you have Docker and Docker-compose installed and operational.**
 
+To run the application along with its service dependencies, run 
 ```
-docker pull audius/discovery-provider
-```
-
-## Latest Release Image
-This is an image released from the latest master branch.
-
-```
-docker pull audius/discovery-provider:latest
+docker-compose -f docker-compose/docker-compose.dev.yml up (--build)
 ```
 
-## Specific Release Image
-This is an image with an associated with a release build that has been published to the audius docker repository. 
-Check the [release notes](https://github.com/AudiusProject/audius-monorepo/releases) 
-for details on each version.
-
-```
-docker pull audius/discovery-provider:X.X.X
-```
-
-## Discovering existing releases
-You can select the release you need from our GitHub Release Page. 
-Here’s a description of our current development and versioning strategy.
-
-**TODO: input dev/versioning strategy for publishing docker image**
+*In development, it may be useful to use the `--build` flag to rebuild changes.*
 
 
-# Overview
-
-## Developing
-
-### Flask . 
+### Flask 
 - Application endpoint for listener clients
 - Returns content from local DB, queried with SQLAlchemy models 
 - Relevant files: `src/app.py`, `src/queries.py`
@@ -266,13 +258,15 @@ Here’s a description of our current development and versioning strategy.
 ### Celery/Redis  
 - Task scheduler containing beat scheduler and worker task. Redis is used as the 'broker' for celery
 - Beat Scheduler - periodically schedules index operations (`src/tasks/celery.py`)
-- Worker Task - performs scheduled index operations (`src/tasks/index.py`). Is defined as a 'custom task context' and detailed further in [THE WIKI]()
+- Worker Task - performs scheduled index operations (`src/tasks/index.py`). Is defined as a 'custom task context' and detailed further in the [Discovery provider architecture](Discovery-Provider--‐-Architecture#component-details)
 
 ### Postgres  
 - Storage for content index
 - Managed by Alembic/SQLAlchemy (details below)
 
-## Tests  
+For a complete architecture overview see the [Discovery provider architecture](Discovery-Provider--‐-Architecture#component-details)
+
+# Tests  
 * Discovery provider tests are written using the pytest framework, with fixtures provided for convenience in `tests\conftest.py`
 * Cases are autodiscovered by pytest in files labeled `tests\test_*` 
 * Reference more information under [Useful links](#links) 
