@@ -1,6 +1,6 @@
 # Background
 
-The Audius Discovery Provider is used by entities within the audius network to query the state of the network. Providers run as an always on service, monitoring the blockchain and indexing relevant events e.g. new creators, new tracks, new playlists. 
+An Audius Discovery Provider is a service that indexes the contents of the Audius contracts on the Ethereum blockchain, for Audius users to query. The indexed content includes user, track, and album/playlist information along with social features. The data is stored for quick access, updated on a regular interval, and made available for clients via a RESTful API.
 
 [github repository](https://github.com/AudiusProject/audius-protocol/tree/master/discovery-provider)
 
