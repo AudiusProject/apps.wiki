@@ -306,17 +306,17 @@ $ ~/Development/audius-discovery-provider> alembic upgrade head
 
 # Useful Links
 
-## Circus
+### Circus
 
 https://circus.readthedocs.io/en/latest/for-ops/configuration/
 
 https://github.com/circus-tent/circus/blob/master/examples/example6.ini
 
-## Postgres
+### Postgres
 
 http://postgresguide.com/utilities/psql.html
 
-## SQL Alchemy
+### SQL Alchemy
 
 https://www.sqlalchemy.org/
 
@@ -329,7 +329,7 @@ https://docs.sqlalchemy.org/en/latest/core/sqlelement.html#sqlalchemy.sql.expres
 Tons of useful examples outside official docs:
 https://www.pythonsheets.com/notes/python-sqlalchemy.html
 
-## Alembic
+### Alembic
 
 http://alembic.zzzcomputing.com/en/latest/index.html
 
@@ -345,7 +345,7 @@ https://github.com/zzzeek/alembic/blob/master/alembic/config.py
 
 https://github.com/zzzeek/alembic/blob/master/alembic/command.py
 
-## Test/Misc
+### Test/Misc
 
 http://docs.celeryproject.org/en/latest/userguide/testing.html
 
