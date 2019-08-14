@@ -1,8 +1,6 @@
 # What is an Audius Discovery Provider?
 
-An Audius Discovery Service indexes the contents of the audius contracts on the ethereum blockchain for clients to query. 
-The indexed content includes user, track, and album/playlist information along with social features.
-The data is stored for quick access, updated on a regular interval, and made available for clients via a RESTful API. 
+An Audius Discovery Provider is a service that indexes the contents of the Audius contracts on the Ethereum blockchain, for Audius users to query. The indexed content includes user, track, and album/playlist information along with social features. The data is stored for quick access, updated on a regular interval, and made available for clients via a RESTful API.
 
 Staging: [discoveryprovider.staging.audius.co](https://discoveryprovider.staging.audius.co)  
 Production: [discoveryprovider.audius.co](https://discoveryprovider.audius.co)
