@@ -21,6 +21,8 @@ Production: [discoveryprovider.audius.co](https://discoveryprovider.audius.co)
   - [Celery/Redis](#celeryredis)
   - [Postgres](#postgres)
 - [Tests](#tests)
+- [Useful Links](#links)
+- [Issues](#issues)
 
 # Up and Running 
 
@@ -301,3 +303,58 @@ Upgrade HEAD (optional):
 ```
 $ ~/Development/audius-discovery-provider> alembic upgrade head
 ```
+
+# Useful Links
+
+## Circus
+
+https://circus.readthedocs.io/en/latest/for-ops/configuration/
+
+https://github.com/circus-tent/circus/blob/master/examples/example6.ini
+
+## Postgres
+
+http://postgresguide.com/utilities/psql.html
+
+## SQL Alchemy
+
+https://www.sqlalchemy.org/
+
+https://docs.sqlalchemy.org/en/latest/orm/tutorial.html
+
+http://docs.sqlalchemy.org/en/latest/orm/query.html
+
+https://docs.sqlalchemy.org/en/latest/core/sqlelement.html#sqlalchemy.sql.expression.ColumnElement.in\_
+
+Tons of useful examples outside official docs:
+https://www.pythonsheets.com/notes/python-sqlalchemy.html
+
+## Alembic
+
+http://alembic.zzzcomputing.com/en/latest/index.html
+
+http://alembic.zzzcomputing.com/en/latest/tutorial.html
+
+References for automated db migration:
+
+https://pypi.org/project/SQLAlchemy-Utils/
+
+https://github.com/nicfit/MishMash/blob/master/mishmash/database.py
+
+https://github.com/zzzeek/alembic/blob/master/alembic/config.py
+
+https://github.com/zzzeek/alembic/blob/master/alembic/command.py
+
+## Test/Misc
+
+http://docs.celeryproject.org/en/latest/userguide/testing.html
+
+https://docs.pytest.org/en/latest/
+
+# Issues
+
+https://github.com/ethereum/web3.py/issues/730
+
+https://github.com/trufflesuite/ganache-cli/issues/494
+
+https://softwareengineering.stackexchange.com/questions/326517/why-is-flask-cli-recommended-over-flask-run
