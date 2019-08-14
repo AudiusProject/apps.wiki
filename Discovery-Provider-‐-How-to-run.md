@@ -21,7 +21,7 @@ Production: [discoveryprovider.audius.co](https://discoveryprovider.audius.co)
   - [Celery/Redis](#celeryredis)
   - [Postgres](#postgres)
 - [Tests](#tests)
-- [Useful Links](#links)
+- [Useful Links](#useful-links)
 - [Issues](#issues)
 
 # Up and Running 
@@ -266,7 +266,7 @@ docker-compose -f docker-compose/docker-compose.dev.yml up (--build)
 
 For a complete architecture overview see the [Discovery provider architecture](Discovery-Provider--‐-Architecture#component-details)
 
-# Tests  
+# Tests
 * Discovery provider tests are written using the pytest framework, with fixtures provided for convenience in `tests\conftest.py`
 * Cases are autodiscovered by pytest in files labeled `tests\test_*` 
 * Reference more information under [Useful links](#links) 
