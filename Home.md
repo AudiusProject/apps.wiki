@@ -41,3 +41,6 @@ For more details on the Audius architecture, see the [Audius protocol whitepaper
 | [`libs`](https://github.com/AudiusProject/audius-protocol/tree/master/libs)     | An easy interface to the distributed web and audius services: Identity Service, Discovery Provider, Creator Node
 | [`contracts`](https://github.com/AudiusProject/audius-protocol/tree/master/contracts)         | The smart contracts being developed for the audius streaming protocol
 | [`eth-contracts`](https://github.com/AudiusProject/audius-protocol/tree/master/eth-contracts) | The ethereum smart contracts being developed for the audius streaming protocol
+
+### Service Provider Quickstart
+If you're a service provider, a quickstart guide to running services on Audius can be found [here](https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart)
