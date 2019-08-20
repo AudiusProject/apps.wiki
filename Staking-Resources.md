@@ -12,7 +12,7 @@ Minimum system requirements to operate a discovery service or creator node:
 * 250GB SSD storage for discovery service (can start smaller but may need to monitor / increase over time)
 * 2TB SSD storage for creator node (should start smaller, but may need to increase in future up to 2TB)
 
-The service provider quickstart guide can be [found here](https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart) to help you understand the basics of running a service. (Service Provider Quickstart)[https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart]
+The service provider quickstart guide can be [found here](https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart) to help you understand the basics of running a service. [Service Provider Quickstart](https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart)
 
 The recommended way to run either service is via Kubernetes - an example set of Kubernetes manifests and instructions for getting going can be found here: [audius-k8s-manifests](https://github.com/AudiusProject/audius-k8s-manifests)
 
