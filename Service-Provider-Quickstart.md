@@ -1,6 +1,7 @@
 Below is a list of links and resources to help you get started running Audius services. 
 
-**NOTE** - Kubernetes is the preferred method of running production infrastructure. While docker-compose files are available and are good for gaining familiarity with the service, it's not the recommended method of running on production.
+**NOTE** - Kubernetes is the preferred method of running production infrastructure. While docker-compose files are available and are good for gaining familiarity with the service, it's not the recommended method of running on production. To run a simple single-machine Kubernetes cluster, [this simple setup guide](https://github.com/AudiusProject/audius-k8s-manifests/blob/master/cluster-setup.md) may also be helpful.
+
 
 ## Creator Node
 
