@@ -1,5 +1,13 @@
 # Table of Contents
 - [AudiusToken](#audius-token)
+- [Important Addresses & Their Functions]
+- [Versioning](#versioning)
+- [ServiceProviderFactory + Staking]
+- [Staking Implementation](#staking-implementation)
+- [References](#references)
+- [Deployment Flow](#deployment-flow)
+- [Claims](#claims)
+- [How does this flow look for a client using the audius-lib?]
 
 # Audius Token
 
@@ -84,7 +92,7 @@ Why not adopt a similar registry pattern for this contract similar to the rest o
 
 The actual staking logic contract is a significantly modified version of [AragonOS' staking implementation.](https://github.com/aragon/staking/blob/master/contracts/Staking.sol)
 
-References: 
+# References
 
 - [OpenZeppelin](https://blog.openzeppelin.com/proxy-patterns/) -  'upgradeability using unstructured storage'
     - [https://blog.gnosis.pm/solidity-delegateproxy-contracts-e09957d0f201](https://blog.gnosis.pm/solidity-delegateproxy-contracts-e09957d0f201)
@@ -92,7 +100,7 @@ References:
 - [https://github.com/ethereum/EIPs/blob/master/EIPS/eip-900.md](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-900.md)
 - [https://github.com/ethereum/EIPs/blob/master/EIPS/eip-897.md](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-897.md)
 
-**Deployment flow:**
+# Deployment Flow
 
 Deployment of the staking contract and proxy has a few steps involved - these are performed in the file 4_staking.js and are outlined here
 
@@ -118,7 +126,7 @@ Deployment of the staking contract and proxy has a few steps involved - these ar
 
 - Changes can be made to the staking logic as described above modifying the existing staking contract WITH ALL STORAGE VARIABLES RETAINING ORDER and invoking the 'upgradeTo' function with the new implementation address
 
-### Claims
+# Claims
 
 Currently, claiming and network rewards are handled through the treasury address - a claim round is initialized by the function 'fundNewClaim' - this function call transfers the requested amount from the msg.sender address to the treasuryAddress' **staked balance**. The two fields of 'currentClaimBlock' and 'currentClaimableAmount' are updated to non-zero values, enabling service providers to claim rewards. 
 
@@ -126,7 +134,7 @@ Each service's claim amount is calculated by their proportional holdings at the 
 
 While funding is done manually for now, we will eventually move to a minting + automatic periodic claim fund model.
 
-### How does this flow look for a client using the audius-lib?
+# How does this flow look for a client using the audius-lib?
 
 - Query the **expected** version for each service we are connecting to from the VersioningFactory contract and cache this information locally
     - For example, "discovery-provider" might return a value of "0.0.2"
@@ -141,7 +149,3 @@ While funding is done manually for now, we will eventually move to a minting + a
 - If no valid services are found for a given service type (i.e. "discovery-provider"), an ERROR state has been reached and no endpoint will be selected
     - This prevents services with an unknown version from being selected by clients and exhibiting unknown behavior
     - Note that Audius, the company, will be running an up to date version of each service provider which should prevent this error state from being reached
-
-    Older doc with design details:
-
-[Versioning & Upgrades (old)](https://www.notion.so/7c776f3491bb49d3a7e29f20d66cc7a5)
