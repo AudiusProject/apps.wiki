@@ -2,8 +2,10 @@ Below is a list of links and resources to help you get started running Audius se
 
 **NOTE** - Kubernetes is the preferred method of running production infrastructure. While docker-compose files are available and are good for gaining familiarity with the service, it's not the recommended method of running on production. To run a simple single-machine Kubernetes cluster, [this simple setup guide](https://github.com/AudiusProject/audius-k8s-manifests/blob/master/cluster-setup.md) may also be helpful.
 
-## Background Information
-Before running a service, it's important to understand wallet management. When registering a service the wallet address is validated on chain. If a wallet address has already been registered on chain, the registration step in the Service Provider Dashboard will error. To get around this, every service should be registered with a unique wallet address. Audius will also expose the option to register a delegate wallet address in the service provider dashboard so the wallet attached to the service does not have to store tokens and the hot wallet is not associated with the running service directly.
+## Wallet Management
+Before running a service, it's important to understand wallet management. Before registering a service the wallet address is validated on chain. At the moment, Audius contracts enforce a 1-1 relationship between wallet funded with tokens and a service. If a wallet address has already been registered on chain, the registration step in the Service Provider Dashboard will error. To get around this, every service should be registered with a unique wallet address. For example, if you want to register a discovery provider and a creator node, you'll have to have two wallets each with test Audius tokens to stake with available via Metamask.
+
+Audius will also expose the option to register a delegate wallet address in the service provider dashboard so the wallet and private key attached to the service have not have to store tokens and the wallet containing tokens is not associated with the running service directly. This protects against the possibility of token loss because your actual wallet private key is not expoed to the service.
 
 ## Creator Node
 

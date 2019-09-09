@@ -20,15 +20,21 @@ The service provider quickstart guide can be [found here](https://github.com/Aud
 
 
 ### Registering a service
-**NOTE** - Every service requires a unique delegate wallet to register. Any request with a wallet currently registered on chain will be rejected. Please be sure to use unique wallets when running services and register delegate wallets in the dashboard.
+**NOTE** - Every service requires a unique delegate wallet to register. Any request with a wallet currently registered on chain will be rejected. Please be sure to use unique wallets when running services and register delegate wallets in the dashboard. For more information please see https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart#wallet-management
 
-Once a service is up and running and your tokens have been distributed, in order to get it registered visit https://staking.audius.co
+Once a service is up and running and your tokens have been distributed, in order to get it registered visit https://staking.audius.co with MetaMask configured with the wallet which stores your test Audius tokens.
 
 1. Click on `Register Services`
 2. Select whether you're trying to register a `Creator Node` or `Discovery Provider`
 3. Enter a fully qualified domain name in the url bar
 4. Enter a `Staking Amount`
-5. Click the `Register` button for the appropriate service
+5. Enter a `Delegate Wallet Address`
+6. Click the `Register` button for the appropriate service
 
 ![Service Provider Dashboard](sp-dashboard.png)
 
+### Upgrading services
+Services will be versioned and upgraded periodically to introduce new features and fix bugs on a regular cadence as well as high priority bug fixes when necessary. Service providers will be notified via email when new versions are released
+
+### Claming staking rewards
+Coming soon
