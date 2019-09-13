@@ -90,6 +90,12 @@ This optional environment variable is used in conjunction with `ipfstHost` to co
 ipfs client. This variable will indicate the port on which the ipfs client is running. 
 If it is not specified, then the default port of `4379` will be used.
 
+**ipfsClusterIP**  `Default: 127.0.0.1`  
+The IP address of the node in the kube cluster running ipfs to expose it so outside nodes can peer into it.
+
+**ipfsClusterPort**  `Default: 0`  
+The port of the node in the kube cluster running ipfs to expose it so outside nodes can peer into it
+
 **dbUrl**  `Default: postgres://postgres:postgres@localhost:4432/audius_creator_node`  
 This optional environment variable is used to define the postgres database url passed to the 
 [sequelize constructor](http://docs.sequelizejs.com/class/lib/sequelize.js~Sequelize.html#instance-constructor-constructor). 
