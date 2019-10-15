@@ -61,17 +61,27 @@ Variables listed in [`default-config.json`]() can also be overridden via
 
 The environment variables take the highest priority, then the `local-config.json`, then `default-config.json`
 
+#### Required environment variables
+
+**ipfsClusterIP**  `Default: 127.0.0.1`  
+The IP address of the node in the kube cluster running ipfs to expose it so outside nodes can peer into it.
+
+**ipfsClusterPort**  `Default: 0`  
+The port of the node in the kube cluster running ipfs to expose it so outside nodes can peer into it
+
+**delegateOwnerWallet**
+This required environment variable is the public wallet address of the service provider running this service
+
+**delegatePrivateKey**
+This required environment variable is the private key of the service provider running this service
+
+**spOwnerWallet**  `Default: wallet used by SP to register SP on chain`
+This required evnironment variable is the owner wallet that owns Audius tokens and registered this service, not to be confused with the `delegateOwnerWallet`
+
+#### Optional environment variables
+
 **storagePath** `default: './file_storage'`  
 The local storage path for content. Note, if the env vars: `awsBucket`, `awsAccessKeyId`, `awsSecretAccessKey` are defined then aws s3 will take precedence as the content storage. 
-
-**awsBucket**  `default: ''`  
-The aws s3 bucket name
-
-**awsAccessKeyId**  `default: ''`  
-The name of the aws access key id 
-
-**awsSecretAccessKey**  `default: ''`  
-The name of the aws secret access key 
 
 **port**  `Default: 4000`  
 This optional environment variable defined the port the application uses to expose its API. 
@@ -89,12 +99,6 @@ If it is not specified, then the default value of `localhost` will be used.
 This optional environment variable is used in conjunction with `ipfstHost` to connect the application with a 
 ipfs client. This variable will indicate the port on which the ipfs client is running. 
 If it is not specified, then the default port of `4379` will be used.
-
-**ipfsClusterIP**  `Default: 127.0.0.1`  
-The IP address of the node in the kube cluster running ipfs to expose it so outside nodes can peer into it.
-
-**ipfsClusterPort**  `Default: 0`  
-The port of the node in the kube cluster running ipfs to expose it so outside nodes can peer into it
 
 **dbUrl**  `Default: postgres://postgres:postgres@localhost:4432/audius_creator_node`  
 This optional environment variable is used to define the postgres database url passed to the 
@@ -150,13 +154,33 @@ This optional environment variable is used to define the host:port pairs that th
 TCP port connection to before starting. The [wait script](https://github.com/ufoscout/docker-compose-wait) uses these
 env vars. If not declared, the script executes without waiting.
 
-**delegateOwnerWallet**
+#### Development-specific environment variables
 
-This required environment variable is the public wallet address of the service provider running this service
+**ethProviderUrl**
+Not to be used by service providers. URL of the ethereum provider to make contract calls
 
-**delegatePrivateKey**
+**ethNetworkId**
+Not to be used by service providers. Network Id of the ethereum provider to make contract calls
 
-This required environment variable is the private key of the service provider running this service
+**ethTokenAddress**
+Not to be used by service providers. Address of the Audius token contract on Ethereum
+
+**ethRegistryAddress**
+Not to be used by service providers. Address of the Audius registry on Ethereum
+
+**ethOwnerWallet**
+Not to be used by service providers. Wallet used by Audius to deploy contracts
+
+**debounceTime**
+Not to be used by service providers. Time to debounce between `/sync` requests
+
+**discoveryProviderWhitelist**
+Not to be used by service providers. Whitelisted discovery providers to select from (comma-separated)
+
+**userMetadataNode**
+Not to be used by service providers. Boolean to indicate if this node is of type "user metadata node".
+
+
 
 ### Docker for local dev
 The external services (redis, postgres, & ipfs) must be running and 
