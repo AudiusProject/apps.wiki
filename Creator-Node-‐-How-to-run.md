@@ -156,25 +156,25 @@ env vars. If not declared, the script executes without waiting.
 
 #### Development-specific environment variables
 
-**ethProviderUrl**
+**ethProviderUrl**  
 Not to be used by service providers. URL of the ethereum provider to make contract calls
 
-**ethNetworkId**
+**ethNetworkId**  
 Not to be used by service providers. Network Id of the ethereum provider to make contract calls
 
-**ethTokenAddress**
+**ethTokenAddress**  
 Not to be used by service providers. Address of the Audius token contract on Ethereum
 
-**ethRegistryAddress**
+**ethRegistryAddress**  
 Not to be used by service providers. Address of the Audius registry on Ethereum
 
-**ethOwnerWallet**
+**ethOwnerWallet**  
 Not to be used by service providers. Wallet used by Audius to deploy contracts
 
-**debounceTime**
+**debounceTime**  
 Not to be used by service providers. Time to debounce between `/sync` requests
 
-**discoveryProviderWhitelist**
+**discoveryProviderWhitelist**  
 Not to be used by service providers. Whitelisted discovery providers to select from (comma-separated)
 
 **userMetadataNode**
