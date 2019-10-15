@@ -69,13 +69,13 @@ The IP address of the node in the kube cluster running ipfs to expose it so outs
 **ipfsClusterPort**  `Default: 0`  
 The port of the node in the kube cluster running ipfs to expose it so outside nodes can peer into it
 
-**delegateOwnerWallet**
+**delegateOwnerWallet**  `Default: null`  
 This required environment variable is the public wallet address of the service provider running this service
 
-**delegatePrivateKey**
+**delegatePrivateKey**  `Default: null`  
 This required environment variable is the private key of the service provider running this service
 
-**spOwnerWallet**  `Default: wallet used by SP to register SP on chain`
+**spOwnerWallet**  `Default: wallet used by SP to register SP on chain`  
 This required evnironment variable is the owner wallet that owns Audius tokens and registered this service, not to be confused with the `delegateOwnerWallet`
 
 #### Optional environment variables
