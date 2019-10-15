@@ -143,7 +143,7 @@ The private key of the service provider running this service
 **WAIT_HOSTS**  `Default: 0.0.0.0:5432,0.0.0.0:6379`  
 This optional environment variable is used to define the host:port pairs that the application waits for TCP port connection to before starting. The wait script uses these env vars. If not declared, the script executes without waiting.
 
-** user_metadata_service_url**  
+**user_metadata_service_url**  
 Should not be modified by service providers. This points to the location of the user metadata service.
 ## Available Images
 
