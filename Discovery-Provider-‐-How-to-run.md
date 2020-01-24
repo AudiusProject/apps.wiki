@@ -101,8 +101,11 @@ web3 client. If it is not specified, then the default port of `8545` will be use
 This optional environment variable is used to define the redis connection url. 
 If it is not specified, then the default value of `redis://localhost:5379/0` will be used.
 
-**audius_db_url** `Default: postgresql+psycopg2://postgres@localhost/audius_discovery` . 
-The url the discovery provider uses to connect to the postgres database.  
+**audius_db_url** `Default: postgresql+psycopg2://postgres@localhost/audius_discovery` .
+The url the discovery provider uses to connect to the postgres database.
+
+**audius_db_url_read_replica** `Default: postgresql+psycopg2://postgres@localhost/audius_discovery` .
+The url the discovery provider uses to connect to the read replica postgres database. Can optionally be set to same as `audius_db_url`.
 
 **audius_db_engine_args_literal**  
 `Default: {
