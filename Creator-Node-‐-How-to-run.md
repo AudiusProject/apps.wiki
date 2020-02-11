@@ -308,8 +308,11 @@ changes without having to manually restart the process.
 
 ## Tests
 
-Tests can be run with the included script `./scripts/run-tests.sh` or via npm by running
-`npm test`. The CircleCI configuration uses the same testing entry point.
+Tests can be run with the included script `./scripts/run-tests.sh` or via npm by running `npm test`. 
+
+To run the tests and see the code coverage, run `nyc npm run test`, or the npm script alias `npm run coverage`. These commands will output coverage results in the folder `./.nyc_output` (you may ignore; not very readable). You may also run `npm run report` to generate static html files that visually represent each tested file's code coverage. These html files will be stored in the folder `./coverage`.
+
+The CircleCI configuration uses the same testing entry point.
 
 ## DB and ORM
 
