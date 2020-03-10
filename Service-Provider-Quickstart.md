@@ -5,11 +5,11 @@ Below is a list of links and resources to help you get started running Audius se
 ## Wallet Management
 Before running a service, it's important to understand wallet management. Before registering a service the wallet address is validated on chain. At the moment, Audius contracts enforce a 1-1 relationship between wallet funded with tokens and a service. If a wallet address has already been registered on chain, the registration step in the Service Provider Dashboard will error. To get around this, every service should be registered with a unique wallet address. For example, if you want to register a discovery provider and a creator node, you'll have to have two wallets each with test Audius tokens to stake with available via Metamask.
 
-Audius will also expose the option to register a delegate wallet address in the service provider dashboard so the wallet and private key attached to the service have not have to store tokens and the wallet containing tokens is not associated with the running service directly. This protects against the possibility of token loss because your actual wallet private key is not expoed to the service.
+Audius will also expose the option to register a delegate wallet address in the service provider dashboard so the wallet and private key attached to the service have not have to store tokens and the wallet containing tokens is not associated with the running service directly. This protects against the possibility of token loss because your actual wallet private key is not exposed to the service.
 
 ## Creator Node
 
-**Prerequisites**: must be running IPFS node. A docker-compose file is provided for your convenience locally at [https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/docker-compose/docker-compose.ipfs.yml](https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/docker-compose/docker-compose.ipfs.yml). The Kubernetes manifest comes with an IPFS deployment included
+**Prerequisites**: must be running IPFS node. A script is provided for your convenience locally at [https://github.com/AudiusProject/audius-protocol/blob/master/libs/scripts/ipfs.sh](https://github.com/AudiusProject/audius-protocol/blob/master/libs/scripts/ipfs.sh). You can run it with the command `./libs/scripts/ipfs.sh up <container name>` The Kubernetes manifest comes with an IPFS deployment included
 
 Code available at [https://github.com/AudiusProject/audius-protocol/tree/master/creator-node](https://github.com/AudiusProject/audius-protocol/tree/master/creator-node)
 
