@@ -21,7 +21,7 @@ Full schema and explanation for all environment variables available at [https://
 
 Default values are set in [https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/default-config.json](https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/default-config.json)
 
-**How to run using docker-compose**
+**How to run using docker-compose** [DEVELOPMENT ONLY, NOT RECOMMENDED FOR PRODUCTION]
 
 With IPFS running, you can run docker-compose with the following command from the audius-protocol/creator-node/ directory
 
@@ -29,7 +29,7 @@ With IPFS running, you can run docker-compose with the following command from th
 
 [https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/docker-compose/docker-compose.full.yml](https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/docker-compose/docker-compose.full.yml)
 
-**How to run using Kubernetes**
+**How to run using Kubernetes** [PRODUCTION]
 
 Instructions to run the Creator Node on Kubernetes are in the audius-k8s-manifests repo README
 
@@ -49,7 +49,7 @@ Code available at [https://github.com/AudiusProject/audius-protocol/tree/master/
 
 Default values for environment variables available at  [https://github.com/AudiusProject/audius-protocol/blob/master/discovery-provider/default_config.ini](https://github.com/AudiusProject/audius-protocol/blob/master/discovery-provider/default_config.ini)
 
-**How to run using docker-compose**
+**How to run using docker-compose**[DEVELOPMENT ONLY, NOT RECOMMENDED FOR PRODUCTION]
 
 With IPFS running, you can run docker-compose with the following command from the `audius-protocol/discovery-provider/` directory
 
@@ -61,7 +61,7 @@ Redis and PG dependency - [https://github.com/AudiusProject/audius-protocol/blob
 
 Celery beat and worker, web server - [https://github.com/AudiusProject/audius-protocol/blob/master/discovery-provider/docker-compose.dev.yml](https://github.com/AudiusProject/audius-protocol/blob/master/discovery-provider/docker-compose.dev.yml)
 
-**How to run using Kubernetes**
+**How to run using Kubernetes** [PRODUCTION]
 
 Instructions to run the Discovery Provider on Kubernetes are in the audius-k8s-manifests repo README
 
