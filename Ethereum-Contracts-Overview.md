@@ -101,13 +101,14 @@ This contract allows protocol participants to change protocol direction by submi
 
 Each proposal represents an executable function call on a contract in the Registry. Once submitted, there is a period of time during which other participants can submit their votes - Yes or No - on the proposal. After the voting period has concluded, the proposal outcome is calculated as a the sum of the stakes of the Yes voters minus the sum of the stakes of the No voters. Any non-negative value results in a successful proposal, at which point the specified function call is executed, and the proposal is closed. Only addresses that have staked in `Staking.sol` and are represented through the Registry can submit and vote on proposals.
 
-Note that every contract mentioned here can be governed through evaluating proposals, making this contract very powerful within the protocol. While there are certain safeguards (veto proposal and guardian execution) in place initially, these will be slowly removed over time through contract upgrades to Governance itself.
+Note that every contract within the audius protocol can be governed through evaluating proposals, making this contract very powerful. Values such as the ones enumerated below, as well as contract references to other contracts (for example, the value of Staking in DelegateManager) are all controlled by the governance contract. Initially the are two safeguard operations in governance controlled by a **guardianAddress** in proposal veto and guardian override. Proposal veto allows the **guardianAddress** to cancel any ongoing proposal, and guardian transaction override allows the **guardianAddress** to submit transactions to governable operations within the audius protocol. These safeguards will be slowly removed over time through contract upgrades to Governance itself. 
+
 
 ***
 
 ### List of Values:
 
-Here we enumerate all values that can be configured through the governance protocol which affect the audius protocol
+Here we enumerate all values that can be configured through the governance process which affect the audius protocol
 
 - fundingRoundBlockDiff (ClaimsManager.sol) - Minimum number of blocks between funding rounds
 - fundingAmount (ClaimsManager.sol) - Total amount distributed to stakeholders during a given funding round
