@@ -97,7 +97,7 @@ Contract responsible for tracking delegation state, making claims, and handling 
 
 #### Governance
 
-This contract allows protocol participants to change protocol direction by submitting and voting on proposals. It is a simplified version of Compound Finance's governance system (`[GovernorAlpha.sol](https://github.com/compound-finance/compound-protocol/blob/master/contracts/Governance/GovernorAlpha.sol)` and `[Timelock.sol](https://github.com/compound-finance/compound-protocol/blob/master/contracts/Timelock.sol)`).
+This contract allows protocol participants to change protocol direction by submitting and voting on proposals. It is a simplified version of Compound Finance's governance system ([GovernorAlpha.sol](https://github.com/compound-finance/compound-protocol/blob/master/contracts/Governance/GovernorAlpha.sol) and [Timelock.sol](https://github.com/compound-finance/compound-protocol/blob/master/contracts/Timelock.sol)).
 
 Each proposal represents an executable function call on a contract in the Registry. Once submitted, there is a period of time during which other participants can submit their votes - Yes or No - on the proposal. After the voting period has concluded, the proposal outcome is calculated as a the sum of the stakes of the Yes voters minus the sum of the stakes of the No voters. Any non-negative value results in a successful proposal, at which point the specified function call is executed, and the proposal is closed. Only addresses that have staked in `Staking.sol` and are represented through the Registry can submit and vote on proposals.
 
