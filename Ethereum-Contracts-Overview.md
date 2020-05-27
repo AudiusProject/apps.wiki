@@ -55,7 +55,7 @@ Registry - `/contracts/registry/Registry.sol`
 
 Staking - `/contracts/Staking.sol`
 
-ClaimFactory - `/contracts/ClaimFactory.sol`
+ClaimsManager - `/contracts/ClaimsManager.sol`
 
 DelegateManager - `/contracts/DelegateManager.sol`
 
