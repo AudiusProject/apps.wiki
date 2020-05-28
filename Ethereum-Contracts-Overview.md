@@ -77,7 +77,7 @@ Contract through which external clients and Governance interact with the remaini
 
 #### ServiceTypeManager
 
-Contract responsible for maintaining valid service versions and service type stake requirements within the audius protocol. Versioning is important in a decentralized context for client to choose the appropriate services and serve data in the latest format. Service type stake requirements enforce a minimum and maximum stake amount for each endpoint of a given type that service providers register.
+Contract responsible for maintaining known service types, associated versioning information and service type stake requirements within the audius protocol. Service types are used to identify services being registered within the protocol, for example 'creator-node' or 'discovery-provider'. Versioning is important in a decentralized context for client to choose the appropriate services and serve data in the latest format. Service type stake requirements enforce a minimum and maximum stake amount for each endpoint of a given type that service providers register.
 
 #### Staking
 
@@ -85,7 +85,7 @@ Staking is the contract in which tokens are stored and account balances are mana
 
 #### ServiceProviderFactory
 
-Contract responsible for tracking Service Provider state within the audius network. A service provider is the account associated with a given service endpoint. Each service provider can increase/decrease stake within dynamic bounds determined by the combination of endpoints they have registered, accept delegation from other token holders, define a reward cut for delegation, and continue registering endpoints as necessary. ServiceProviderFactory forwards staking requests to the actual Staking.sol contract but tracks the amount of stake for the deployer - Staking.sol tracks the sum of delegate stake + deployer stake. Finally, this contract also tracks the known set of available service types within the network.
+Contract responsible for tracking Service Provider state within the audius network. A service provider is the account associated with a given service endpoint. Each service provider can increase/decrease stake within dynamic bounds determined by the combination of endpoints they have registered, accept delegation from other token holders, define a reward cut for delegation, and continue registering endpoints as necessary. ServiceProviderFactory forwards staking requests to the actual Staking.sol contract but tracks the amount of stake for the deployer - Staking.sol tracks the sum of delegate stake + deployer stake. 
 
 #### ClaimFactory
 
