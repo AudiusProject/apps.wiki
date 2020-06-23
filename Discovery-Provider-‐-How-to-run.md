@@ -40,6 +40,16 @@ Variables listed in `default-config.ini` can also be overridden via environment 
 
 The environment variables take the highest priority then `default-config.ini`
 
+#### Required environment variables
+
+**audius_delegate_owner_wallet** `Default: null`
+The public wallet address of the service provider running this service
+
+**audius_delegate_private_key** `Default: null`
+The private key of the service provider running this service
+
+
+#### Optional environment variables
 
 **audius_discprov_start_block** `Default: 0x0`  
 The block address the discovery provider starts indexing on
@@ -136,12 +146,6 @@ If it is not specified, then the default port of `6001` will be used.
 
 **audius_contracts_registry**  `Default: 0x2999e02829DC711B9254187962ba44d1fFcf5481`  
 The audius contracts registry address.
-
-**audius_delegate_owner_wallet** 
-The public wallet address of the service provider running this service
-
-**audius_delegate_private_key** 
-The private key of the service provider running this service
 
 **WAIT_HOSTS**  `Default: 0.0.0.0:5432,0.0.0.0:6379`  
 This optional environment variable is used to define the host:port pairs that the application waits for TCP port connection to before starting. The wait script uses these env vars. If not declared, the script executes without waiting.
