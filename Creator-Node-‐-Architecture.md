@@ -82,58 +82,107 @@ A SessionToken object allows creator node clients permissioned access to their o
 **CNodeUser**
 
 - **POST /users**
-Authorize a new CNodeUser to use the creator node, and enable all other data creation.
-- **POST /users/login**
-Given wallet address and valid signature for key associated with wallet, and creates session for future interaction with node.
+
+    Authorize a new CNodeUser to use the creator node, and enable all other data creation.
+- **[DEPRECATED] POST /users/login**
+
+    Given wallet address and valid signature for key associated with wallet, and creates session for future interaction with node.
+
+- **GET /users/login/challenge**
+
+    Given the public wallet key, returns a challenge for validating user login and sets the challenge in Redis cache
+
+- **POST /users/login/challenge**
+
+    Checks if challenge in request body matches up with what we have stored. If request challenge matches what we have, remove instance from Redis to prevent replay attacks. Return sessionToken upon success.
+
 - **POST /users/logout**
-Given token, deletes node session for wallet.
+
+    Given token, deletes node session for wallet.
 
 **AudiusUser**
 
-- **POST /audius_users**
-Creates a new AudiusUser and makes metadata available on IPFS.
+- **POST /audius_users/metadata**
+
+    Create AudiusUser from provided metadata, and make metadata available to network.
 - **POST /audius_users/associate/{audiusUserUUID}**
-Given node's audiusUserUUID and user's blockchainId, associates AudiusUser with blockchainId and ends the creation process.
-- **PUT /audius_users/{blockchainId}**
-Given user's blockchainId and updated user data, updates AudiusUser with new data, pins to IPFS, and returns new CID.
+
+    Given audiusUser blockchainUserId, blockNumber, and metadataFileUUID, creates/updates AudiusUser DB entry and associates image file entries with audiusUser. Ends audiusUser creation/update process.
 
 **Track**
 
 - **POST /track_content**
-Given uploaded track file, segments it into multiple files, stores each file in persistent storage, pins each file on IPFS node, and creates DB File entry.
+
+    Given uploaded track file, segments it into multiple files, stores each file in persistent storage, adds to IPFS node, and creates DB File entry. Track will be associated as Audius Track in POST /tracks route.
+- **POST /tracks/metadata**
+
+    Given track metadata object, upload and share metadata to IPFS. Return metadata multihash if successful. Error if associated track segments have not already been created and stored.
+
 - **POST /tracks**
-Given track metadata, creates DB Track entry, pins metadata on IPFS assuming each track segment has already been created and pinned via above *POST /track_content*.
-- **POST /tracks/associate/{trackUUID}**
-Given trackUUID created from above *POST /tracks* and track's blockchainId, associates Track with blockchainId and ends creation process.
-- **PUT /tracks/{blockchainId}**
-Given track's blockchainId and updated track data, updates Track with new data, pins to IPFS, and returns new CID.
-- **GET /tracks**
-Given cnodeUserUUID, returns all corresponding Track entries.
+
+    Given track blockchainTrackId, blockNumber, and metadataFileUUID, creates/updates Track DB track entry and associates segment & image file entries with track. Ends track creation/update process.
+- **GET /tracks/download_status/{blockchainId}**
+
+    Returns download status of track and 320kbps CID if ready + downloadable.
+
+- **GET /tracks/stream/:encodedId**
+
+    Gets a streamable mp3 link for a track by encodedId. Supports range request headers.
+
+- **GET /tracks/unlisted**
+
+    List all unlisted tracks for a user
 
 **File**
 
 - **POST /image_upload**
-Given image file, save in persistent storage and to IPFS, then create DB File entry.
-- **POST /metadata**
-Given metadata JSON object, pin to IPFS and create DB metadata File entry.
+    
+    Given image file, save multiple-resolutions in persistent storage and to IPFS, then create DB File entries.
+- **GET /ipfs_peer_info**
+
+    Returns data pertaining to IPFS client
+
 - **GET /ipfs/{CID}**
-Given IPFS CID, returns file stream if stored on node.
+
+    Given IPFS CID, returns file stream if stored on node via file system. If not available on file system, get and stream content from IPFS.
+- **GET /ipfs/{dirCID}/{filename}**
+
+    Gets a CID in a directory, streaming from the filesystem if available and falling back to IPFS if not. The filename is one of the multi-resolution images served.
 
 **NodeSync**
 
 - **GET /export**
-Given wallet array, returns all DB data including CNodeUser, AudiusUsers, Tracks, Files.
+
+    Given wallet array, returns all DB data including CNodeUser, AudiusUsers, Tracks, Files. Also rehydrates all files in IPFS nodes per cnode UUID if the files associated with that cnode UUID has not been rehydrated in the past hour.
 - **POST /sync**
-Given wallet array and target creator node endpoint, fetches data export from endpoint for wallets, then stores all fetched data in DB. Peers to other node's IPFS node and pins to IPFS and stores in persistent storage.
+
+    Given wallet array and target creator node endpoint, fetches data export from endpoint for wallets, then stores all fetched data in DB. Peers to other node's IPFS node and stores in persistent storage.
+- **GET /sync_status/{walletPublicKey}**
+
+    Checks if node sync is in progress for a wallet
 
 **HealthCheck**
 
 - **GET /health_check**
 
-    Returns 200 if the web server and the db connection are both up
+    Returns 200 with info pertaining to the current version, current service, selected Discovery Provider, and if the web server and the db connection are both up
 
 - **GET /version**
-Returns creator node version data required for Audius protocol participation.
+
+    Returns creator node version data required for Audius protocol participation.
+- **GET /health_check/ipfs**
+
+    Performs diagnostic ipfs operations to confirm functionality
+
+- **GET /db_check**
+
+    Exposes current and max db connection stats. Returns error if db connection threshold exceeded, else success.
+
+- **GET /disk_check**
+
+    Exposes current and max disk usage stats. Returns error if max disk usage exceeded, else success.
+
+
 
 ## Usage Example Flows
 
