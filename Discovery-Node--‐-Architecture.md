@@ -1,8 +1,10 @@
 # Background
 
-An Audius Discovery Provider is a service that indexes the contents of the Audius contracts on the Ethereum blockchain, for Audius users to query. The indexed content includes user, track, and album/playlist information along with social features. The data is stored for quick access, updated on a regular interval, and made available for clients via a RESTful API.
+An Audius Discovery Node is a service that indexes the contents of the Audius contracts on the Ethereum blockchain, for Audius users to query. The indexed content includes user, track, and album/playlist information along with social features. The data is stored for quick access, updated on a regular interval, and made available for clients via a RESTful API.
 
 [github repository](https://github.com/AudiusProject/audius-protocol/tree/master/discovery-provider)
+
+*NOTE - previously the discovery node was also referred to as "discovery provider" or "discovery node". These names all refer to the same service, the discovery node.*
 
 Design Goals
 
@@ -18,15 +20,15 @@ Our Postgres database is managed through [SQLAlchemy](https://www.sqlalchemy.org
 
 ## flask
 
-The discovery provider web server serves as the entrypoint for reading data through the audius protocol. All queries are returned as JSON objects parsed from SQLAlchemy query resultsn, and can be found in [src/queries](https://github.com/AudiusProject/audius-protocol/tree/master/discovery-provider/src/queries). Some examples of queries include user-specific feeds, track data, playlist data, etc.  
+The discovery node web server serves as the entrypoint for reading data through the audius protocol. All queries are returned as JSON objects parsed from SQLAlchemy query resultsn, and can be found in [src/queries](https://github.com/AudiusProject/audius-protocol/tree/master/discovery-provider/src/queries). Some examples of queries include user-specific feeds, track data, playlist data, etc.  
 
 ## celery
 
-Celery is simply a task queue - it allows us to define a set of single tasks repeated throughout the lifetime of the discovery provider.
+Celery is simply a task queue - it allows us to define a set of single tasks repeated throughout the lifetime of the discovery node.
 
 Currently, a single task `(src/tasks/index.py:update_task()`) handles **all database write** operations. The flask application reads from our database and is unaware of data correctness.
 
-Celery **worker** and **beat** are the key underlying concepts behind celery usage in the discovery provider. Celery beat is responsible for periodically scheduling index tasks and is run as a separate container from the worker. Details about periodic task scheduling can be found in the [official documentation](http://docs.celeryproject.org/en/latest/userguide/periodic-tasks.html).
+Celery **worker** and **beat** are the key underlying concepts behind celery usage in the discovery node. Celery beat is responsible for periodically scheduling index tasks and is run as a separate container from the worker. Details about periodic task scheduling can be found in the [official documentation](http://docs.celeryproject.org/en/latest/userguide/periodic-tasks.html).
 
 Celery worker is the component that actually runs tasks - in this case ‘index_blocks’.
 
@@ -38,13 +40,13 @@ What happens when 'index_blocks' is actually executed? The celery task does the 
     - block indexing window is equivalent to the maximum number of blocks to be processed in a single indexing operation
 2. Traverse over each block in the block array produced after the above step. 
 
-    In each block, check if any transactions relevant to the audius smart contracts are present. If present, we retrieve specific event information from the associated transaction hash - examples include creator and track metadata. To do so, the discovery provider *must* be aware of both the contract ABIs as well as each contract's address - these are shipped with each discovery provider image. 
+    In each block, check if any transactions relevant to the audius smart contracts are present. If present, we retrieve specific event information from the associated transaction hash - examples include creator and track metadata. To do so, the discovery node *must* be aware of both the contract ABIs as well as each contract's address - these are shipped with each discovery node image. 
 
 3. Given operations from audius contracts in a given block, the task updates the corresponding table in the database. Certain index operations require a metadata fetch from decentralized storage (IPFS - InterPlanetary File System). Metadata formats can be found [here](https://github.com/AudiusProject/audius-protocol/blob/master/discovery-provider/src/tasks/metadata.py). 
 
 *Why index blocks instead of using event filters?*
 
-This is a great question - the main reason we have chosen to index blocks in this manner is to handle cases of false progress and rollback. Each indexing task opens a fresh database session, which means DB transactions can be reverted at a block level - while rollback handling for the discovery provider has yet to be implemented, block-level indexing will be immediately useful when it becomes necessary.
+This is a great question - the main reason we have chosen to index blocks in this manner is to handle cases of false progress and rollback. Each indexing task opens a fresh database session, which means DB transactions can be reverted at a block level - while rollback handling for the discovery node has yet to be implemented, block-level indexing will be immediately useful when it becomes necessary.
 
 **custom task context (DatabaseTask):**
 

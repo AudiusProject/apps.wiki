@@ -1,6 +1,6 @@
-# What is an Audius Discovery Provider?
+# What is an Audius Discovery Node?
 
-An Audius Discovery Provider is a service that indexes the contents of the Audius contracts on the Ethereum blockchain, for Audius users to query. The indexed content includes user, track, and album/playlist information along with social features. The data is stored for quick access, updated on a regular interval, and made available for clients via a RESTful API.
+An Audius Discovery Node is a service that indexes the contents of the Audius contracts on the Ethereum blockchain, for Audius users to query. The indexed content includes user, track, and album/playlist information along with social features. The data is stored for quick access, updated on a regular interval, and made available for clients via a RESTful API.
 
 Staging: [discoveryprovider.staging.audius.co](https://discoveryprovider.staging.audius.co)  
 Production: [discoveryprovider.audius.co](https://discoveryprovider.audius.co)
@@ -25,14 +25,14 @@ Production: [discoveryprovider.audius.co](https://discoveryprovider.audius.co)
 # Up and Running 
 
 ## Service Dependencies
-The Discovery Provider depends on external services to run: 
+The Discovery Node depends on external services to run: 
 * [IPFS](https://ipfs.io/): A peer-to-peer hypermedia protocol
 * [Postgres](https://www.postgresql.org/): A relational database management system.
 * [Redis](https://redis.io/): A distributed, in-memory key-value database.
 * [Celery](http://www.celeryproject.org/): A distributed task queue
 * [Ethereum](Ethereum): A blockchain-based distributed computing platform and operating system featuring smart contract functionality. 
 
-You will need to have Docker and Docker Compose in order to run the discovery provider. For development purposes, see the [running for development](#running-for-development) section below. For production, a single built container which has all dependencies installed ready to run the webserver, celery beat and celery worker is available on Dockerhub. An example Kubernetes manifest file is also available to show an example of how to run this container. 
+You will need to have Docker and Docker Compose in order to run the discovery node. For development purposes, see the [running for development](#running-for-development) section below. For production, a single built container which has all dependencies installed ready to run the webserver, celery beat and celery worker is available on Dockerhub. An example Kubernetes manifest file is also available to show an example of how to run this container. 
 
 ## Environment Variables 
 
@@ -52,7 +52,7 @@ The private key of the service provider running this service
 #### Optional environment variables
 
 **audius_discprov_start_block** `Default: 0x0`  
-The block address the discovery provider starts indexing on
+The block address the discovery node starts indexing on
 
 **audius_discprov_loglevel_flask** `Default: INFO`  
 This optional environment variable is used to define the log level of the flask app. 
@@ -112,10 +112,10 @@ This optional environment variable is used to define the redis connection url.
 If it is not specified, then the default value of `redis://localhost:5379/0` will be used.
 
 **audius_db_url** `Default: postgresql+psycopg2://postgres@localhost/audius_discovery` .
-The url the discovery provider uses to connect to the postgres database.
+The url the discovery node uses to connect to the postgres database.
 
 **audius_db_url_read_replica** `Default: postgresql+psycopg2://postgres@localhost/audius_discovery` .
-The url the discovery provider uses to connect to the read replica postgres database. Can optionally be set to same as `audius_db_url`.
+The url the discovery node uses to connect to the read replica postgres database. Can optionally be set to same as `audius_db_url`.
 
 **audius_db_engine_args_literal**  
 `Default: {
@@ -181,11 +181,11 @@ You can select the release you need from our GitHub Release Page.
 
 # Running for development
 
-The external services (redis, postgres, ganache, celery & ipfs) must be running and accessible for the discovery provider application to function. The following commands start each service dependency and the discovery provider. If a service dependency is already running, its setup can be skipped with the host and port correctly passed to the discovery provider. 
+The external services (redis, postgres, ganache, celery & ipfs) must be running and accessible for the discovery node application to function. The following commands start each service dependency and the discovery node. If a service dependency is already running, its setup can be skipped with the host and port correctly passed to the discovery node. 
 
 NOTE: [ganache](http://truffleframework.com/ganache) is required to be run either locally or with a third party connection for development. The `contracts` library is used to migrate the contracts on the local ganache. Run `./scripts/setup.sh` to run a local ganache and migrate the contacts before running the following docker-compose script. 
 
-[IPFS](http://ipfs.io) is also required to be run locally or have an external connection that can be used. A docker-compose.ipfs.yml file is included to start this container locally for convenience, and it must be run before other discovery provider processes can be run.
+[IPFS](http://ipfs.io) is also required to be run locally or have an external connection that can be used. A docker-compose.ipfs.yml file is included to start this container locally for convenience, and it must be run before other discovery node processes can be run.
 ```
 $ pwd
 .../audius-protocol/discovery-provider/
@@ -225,12 +225,12 @@ docker run -d --network=disc-prov \
     postgres:11.1
 ```
 
-**Build & Run the Discovery Provider**  
+**Build & Run the Discovery Node**  
 ```
 # Build the project locally
 docker build -t audius/discovery_provider .
 
-# Run the discovery provider in docker 
+# Run the discovery node in docker 
 docker run -d --net-host \
     -v $(pwd):/usr/src/app \
     -e "dbUrl=postgres://postgres:postgres@discovery-provider-postgres:5432/audius_discovery_provider" \
@@ -265,16 +265,16 @@ docker-compose -f docker-compose/docker-compose.dev.yml up (--build)
 ### Celery/Redis  
 - Task scheduler containing beat scheduler and worker task. Redis is used as the 'broker' for celery
 - Beat Scheduler - periodically schedules index operations (`src/tasks/celery.py`)
-- Worker Task - performs scheduled index operations (`src/tasks/index.py`). Is defined as a 'custom task context' and detailed further in the [Discovery provider architecture](Discovery-Provider--‐-Architecture#component-details)
+- Worker Task - performs scheduled index operations (`src/tasks/index.py`). Is defined as a 'custom task context' and detailed further in the [Discovery node architecture](Discovery-Node--‐-Architecture#component-details)
 
 ### Postgres  
 - Storage for content index
 - Managed by Alembic/SQLAlchemy (details below)
 
-For a complete architecture overview see the [Discovery provider architecture](Discovery-Provider--‐-Architecture#component-details)
+For a complete architecture overview see the [Discovery node architecture](Discovery-Node--‐-Architecture#component-details)
 
 # Tests
-* Discovery provider tests are written using the pytest framework, with fixtures provided for convenience in `tests\conftest.py`
+* Discovery node tests are written using the pytest framework, with fixtures provided for convenience in `tests\conftest.py`
 * Cases are autodiscovered by pytest in files labeled `tests\test_*` 
 * Reference more information under [Useful links](#links) 
 

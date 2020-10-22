@@ -1,6 +1,8 @@
-# **What is an Audius Creator Node?**
+# **What is an Audius Content Node?**
 
-An Audius Creator Node maintains the availability of creators' content on IPFS. The information stored includes Audius user metadata, images, and audio content.
+An Audius Content Node maintains the availability of creators' content on IPFS. The information stored includes Audius user metadata, images, and audio content.
+
+*NOTE - Previously, there was a concept of a ”creator node” that was separate from a content node. These have been combined into a single node type rather than being separate, with ”content node” referring to the merged type. Some references to ”creator node” still exist in Audius code and in other documentation; those can safely be assumed to be referring to the content nodes outlined here.*
 
 # Table of Contents
 - [Architecture](#architecture)
@@ -10,11 +12,11 @@ An Audius Creator Node maintains the availability of creators' content on IPFS. 
 
 # Architecture
 
-*The creator node is written in [NodeJS](https://nodejs.org). The node uses [FFMPEG](https://ffmpeg.org/ffmpeg.html) to process & segment tracks.*
+*The content node is written in [NodeJS](https://nodejs.org). The node uses [FFMPEG](https://ffmpeg.org/ffmpeg.html) to process & segment tracks.*
 
 **Web Server**
 
-The creator node's core service is a web server with an HTTP API to process incoming requests and perform the following functions:
+The content node's core service is a web server with an HTTP API to process incoming requests and perform the following functions:
 
 - user & track metadata upload
 - user & track image upload
@@ -27,7 +29,7 @@ The creator node's core service is a web server with an HTTP API to process inco
 
 **IPFS Node**
 
-A creator node runs a dedicated [IPFS node](https://ipfs.io) to provide decentralized availability of all Audius creator content. The web server interacts with an IPFS node through the [JS IPFS API](https://github.com/ipfs/js-ipfs-http-client#api)
+A content node runs a dedicated [IPFS node](https://ipfs.io) to provide decentralized availability of all Audius creator content. The web server interacts with an IPFS node through the [JS IPFS API](https://github.com/ipfs/js-ipfs-http-client#api)
 
 **Persistent Storage (Postgres)**
 
@@ -35,7 +37,7 @@ It stores all data in a SQL database and all images and metadata objects on its 
 
 Pointers to all content and metadata stored in IPFS are persisted in the Postgres DB.
 
-*Postgres is managed in the codebase using the [Sequelize](https://www.notion.so/audiusproject/Creator-Node-Architecture-Overview-92ab452368654bf5bd7c1a3178c27cd9#b513fd94f4fb4bb7aa2ff04eaa6319be) [ORM](https://sequelize.org/master/) which includes migrations, models and validations*
+*Postgres is managed in the codebase using the [Sequelize ORM](https://sequelize.org/master/) which includes migrations, models and validations*
 
 **Redis**
 
@@ -45,7 +47,7 @@ A [Redis client](https://redis.io/) is used for for resource locking, request ra
 
 **Track Segmenting**
 
-As defined by the [Audius protocol](https://whitepaper.audius.co), the creator node segments all uploaded track files before storing/serving.
+As defined by the [Audius protocol](https://whitepaper.audius.co), the content node segments all uploaded track files before storing/serving.
 
 **Data Redundancy**
 
@@ -57,7 +59,7 @@ Persistent storage can be cloud-backed (e.g. S3) or a local volume / directory.
 
 **CNodeUser**
 
-A CNodeUser object represents a creator node user, created for each Ethereum owner wallet address. All other data models are associated with a wallet indirectly through a CNodeUser.
+A CNodeUser object represents a content node user, created for each Ethereum owner wallet address. All other data models are associated with a wallet indirectly through a CNodeUser.
 
 **AudiusUser**
 
@@ -69,13 +71,13 @@ A Track object represents an Audius track on the Ethereum blockchain. It referen
 
 **File**
 
-A File object holds the CID of the file pinned by the IPFS node, the name of the uploaded source file, and the file's storage path in the creator node's persistent storage. Each File is owned by a Track or AudiusUser.
+A File object holds the CID of the file pinned by the IPFS node, the name of the uploaded source file, and the file's storage path in the content node's persistent storage. Each File is owned by a Track or AudiusUser.
 
 **SessionToken**
 
-A SessionToken object allows creator node clients permissioned access to their own data on that node, and blocks access to other CNodeUser's data. Each SessionToken is owned by a CNodeUser.
+A SessionToken object allows content node clients permissioned access to their own data on that node, and blocks access to other CNodeUser's data. Each SessionToken is owned by a CNodeUser.
 
-*All creator node objects are identified with UUIDs to account for the distributed nature of this data, allowing safe data transfer between nodes.*
+*All content node objects are identified with UUIDs to account for the distributed nature of this data, allowing safe data transfer between nodes.*
 
 # API
 
@@ -83,7 +85,7 @@ A SessionToken object allows creator node clients permissioned access to their o
 
 - **POST /users**
 
-    Authorize a new CNodeUser to use the creator node, and enable all other data creation.
+    Authorize a new CNodeUser to use the content node, and enable all other data creation.
 - **[DEPRECATED] POST /users/login**
 
     Given wallet address and valid signature for key associated with wallet, and creates session for future interaction with node.
@@ -156,7 +158,7 @@ A SessionToken object allows creator node clients permissioned access to their o
     Given wallet array, returns all DB data including CNodeUser, AudiusUsers, Tracks, Files. Also rehydrates all files in IPFS nodes per cnode UUID if the files associated with that cnode UUID has not been rehydrated in the past hour.
 - **POST /sync**
 
-    Given wallet array and target creator node endpoint, fetches data export from endpoint for wallets, then stores all fetched data in DB. Peers to other node's IPFS node and stores in persistent storage.
+    Given wallet array and target content node endpoint, fetches data export from endpoint for wallets, then stores all fetched data in DB. Peers to other node's IPFS node and stores in persistent storage.
 - **GET /sync_status/{walletPublicKey}**
 
     Checks if node sync is in progress for a wallet
@@ -165,11 +167,11 @@ A SessionToken object allows creator node clients permissioned access to their o
 
 - **GET /health_check**
 
-    Returns 200 with info pertaining to the current version, current service, selected Discovery Provider, and if the web server and the db connection are both up
+    Returns 200 with info pertaining to the current version, current service, selected Discovery Node, and if the web server and the db connection are both up
 
 - **GET /version**
 
-    Returns creator node version data required for Audius protocol participation.
+    Returns content node version data required for Audius protocol participation.
 - **GET /health_check/ipfs**
 
     Performs diagnostic ipfs operations to confirm functionality
@@ -188,21 +190,21 @@ A SessionToken object allows creator node clients permissioned access to their o
 
 **Track Creation Flow**
 
-1. POST /track_content Client uploads track file to creator node
+1. POST /track_content Client uploads track file to content node
     1. Receives back segment multihash array as proof of storage / availability
 2. Client packages returned multihash array into track metadata object
-3. POST /tracks Client uploads track metadata object to creator node
+3. POST /tracks Client uploads track metadata object to content node
     1. Receives back metadata multihash as proof of storage / availability
 4. Client uploads track metadata object to Audius blockchain
     1. Receives back blockchain track ID as proof of record
-5. [POST /tracks/associate/:id] Client uploads blockchain track ID to creator node to prove blockchain upload of track
-    1. Creator node associates blockchain track ID with previously created track
+5. [POST /tracks/associate/:id] Client uploads blockchain track ID to content node to prove blockchain upload of track
+    1. Content node associates blockchain track ID with previously created track
     2. this completes track creation process
 
 **Track Update Flow**
 
 1. Client posts any image files to [POST /image_upload] if image was changed and updates multihash in metadata object
-2. [POST /metadata] Client uploads the new metadata to creator node and retrieves multihash
+2. [POST /metadata] Client uploads the new metadata to content node and retrieves multihash
 3. Client updates multihash on chain for track
     1. Receives the transaction receipt to confirm success transaction
-4. [PUT /track/:id] Client put's the metadata to the track update endpoint, which will update the creator node db and make any associated changes now to mirror the blockchain
+4. [PUT /track/:id] Client put's the metadata to the track update endpoint, which will update the content node db and make any associated changes now to mirror the blockchain

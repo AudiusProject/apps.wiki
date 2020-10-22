@@ -15,13 +15,13 @@ providers.
 
 Service providers can provide one or more of the following services by staking Audius
 tokens and registering their service:
-* Discovery service (host an endpoint with SSL support and register endpoint with stake)
-* Creator node (host an endpoint with SSL support and register endpoint with stake)
+* Discovery node (host an endpoint with SSL support and register endpoint with stake)
+* Content node (host an endpoint with SSL support and register endpoint with stake)
 * Content service (host an IPFS service register service with stake) (coming soon!)
 * Arbitration (register yourself as an arbitrator to vote on cases when chosen) (coming soon!)
 
-In the above diagram, creators can either run a creator node themselves or use one of the
-network-registered creator nodes.
+In the above diagram, creators can either run a content node themselves or use one of the
+network-registered content nodes.
 
 For more details on the Audius architecture, see the [Audius protocol whitepaper](https://whitepaper.audius.co).
 
@@ -29,16 +29,15 @@ For more details on the Audius architecture, see the [Audius protocol whitepaper
 
 | Service                                                        | Description                                                                                       
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------
-| [`creator-node`](Creator-Node-‐-Architecture)                  | Maintains the availability of users' content on IPFS including user metadata, images, and audio content
-| [`discovery-provider`](Discovery-Provider--‐-Architecture)      | Indexes and stores the contents of the audius contracts on the ethereum blockchain for clients to query via an API
+| [`Content-Node`](Content-Node-‐-Architecture)                  | Maintains the availability of users' content on IPFS including user metadata, images, and audio content
+| [`Discovery-Node`](Discovery-Node--‐-Architecture)      | Indexes and stores the contents of the audius contracts on the ethereum blockchain for clients to query via an API
 | [`identity-service`](Identity-Service)          | Stores encrypted auth ciphertexts, does Twitter oauth and relays transactions on behalf of users
-| [`content-service`](Content-Service)            | Monitors Audius activity and intelligently caches content to increase availability
 
 ### Audius Smart Contracts & Libs
 
 | Lib                                                        | Description                                                                                       
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------
-| [`libs`](https://github.com/AudiusProject/audius-protocol/tree/master/libs)     | An easy interface to the distributed web and audius services: Identity Service, Discovery Provider, Creator Node
+| [`libs`](https://github.com/AudiusProject/audius-protocol/tree/master/libs)     | An easy interface to the distributed web and audius services: Identity Service, Discovery Node (discovery provider), Content Node (creator node)
 | [`contracts`](https://github.com/AudiusProject/audius-protocol/tree/master/contracts)         | The smart contracts being developed for the audius streaming protocol
 | [`eth-contracts`](https://github.com/AudiusProject/audius-protocol/tree/master/eth-contracts) | The ethereum smart contracts being developed for the audius streaming protocol
 
