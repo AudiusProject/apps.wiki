@@ -22,7 +22,7 @@ The service provider quickstart guide can be [found here](https://github.com/Aud
 ### Registering a service
 **NOTE** - Every service requires a unique delegate wallet to register. Any request with a wallet currently registered on chain will be rejected. Please be sure to use unique wallets when running services and register delegate wallets in the dashboard. For more information please see https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart#wallet-management
 
-Once a service is up and running and your tokens have been distributed, in order to get it registered visit https://dashboard.audius.co with MetaMask configured with the wallet which stores your test Audius tokens.
+Once a service is up and running and your tokens have been distributed, in order to get it registered visit https://dashboard.audius.org with MetaMask configured with the wallet which stores your test Audius tokens.
 
 1. Click on `Services`
 2. Click the `Register New Service` button
