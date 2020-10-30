@@ -1,4 +1,4 @@
-Wiki Content reflects status of 'mainnet' branch, currently in audit - https://github.com/AudiusProject/audius-protocol/tree/mainnet
+The audited contracts code is open sourced at https://github.com/AudiusProject/audius-protocol/tree/master/eth-contracts
 
 * [Overview](#overview) 
 * [Graphics](#graphics) 

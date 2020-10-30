@@ -5,22 +5,25 @@ An Audius Content Node maintains the availability of creators' content on IPFS. 
 
 _Note: In the future, the service will be extended to handle proxy re-encryption requests from end-user clients and support other storage backends._
 
-Staging: [creatornode.staging.audius.co](https://creatornode.staging.audius.co)  
-Production: [creatornode.audius.co](https://creatornode.audius.co)
+All registered creator nodes are visible here: [https://dashboard.audius.org/services/creator-node](https://dashboard.audius.org/services/creator-node)
 
 # Table of Contents
+- [What is an Audius Content Node?](#what-is-an-audius-content-node)
+- [Table of Contents](#table-of-contents)
 - [Up and Running](#up-and-running)
   - [Service Dependencies](#service-dependencies)
   - [Docker Compose](#docker-compose)
   - [Docker](#docker)
     - [Environment Variables](#environment-variables)
-    - [Development-specific environment variables](#development-specific-environment-variables)
+      - [Required environment variables](#required-environment-variables)
+      - [Optional environment variables](#optional-environment-variables)
+      - [Development-specific environment variables](#development-specific-environment-variables)
   - [Available Images](#available-images)
-    - [Official image (stable and tested)](#official-image-(stable-and-tested))
+    - [Official image (stable and tested)](#official-image-stable-and-tested)
     - [Latest Release Image](#latest-release-image)
     - [Specific Release Image](#specific-release-image)
     - [Discovering existing releases](#discovering-existing-releases)
-- [Build & Run the Content Node](#build-run-the-content-node)
+  - [Build & Run the Content Node](#build--run-the-content-node)
 
 # Up and Running 
 

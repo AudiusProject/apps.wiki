@@ -25,7 +25,7 @@ The service provider quickstart guide can be [found here](https://github.com/Aud
 Once a service is up and running and your tokens have been distributed, in order to get it registered visit https://dashboard.audius.co with MetaMask configured with the wallet which stores your test Audius tokens.
 
 1. Click on `Services`
-2. Click the `Register New Service` button
+2. Click the `Register New Service` button (If you don't see this button, make sure Metamask is configured with Eth Mainnet and you have connected it to the dashboard site)
 3. Select whether you're trying to register a `Content Node` (formerly `Creator Node`) or `Discovery Node` (formerly `Discovery Provider`)
 4. Enter a `Staking Amount`
 5. Enter a fully qualified domain name in the url bar

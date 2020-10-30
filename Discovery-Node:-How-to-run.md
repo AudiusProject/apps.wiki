@@ -2,25 +2,29 @@
 
 An Audius Discovery Node is a service that indexes the contents of the Audius contracts on the Ethereum blockchain, for Audius users to query. The indexed content includes user, track, and album/playlist information along with social features. The data is stored for quick access, updated on a regular interval, and made available for clients via a RESTful API.
 
-Staging: [discoveryprovider.staging.audius.co](https://discoveryprovider.staging.audius.co)  
-Production: [discoveryprovider.audius.co](https://discoveryprovider.audius.co)
-
+All registered discovery nodes are visible here: [https://dashboard.audius.org/services/discovery-provider](https://dashboard.audius.org/services/discovery-provider)
 
 # Table of Contents
+- [What is an Audius Discovery Node?](#what-is-an-audius-discovery-node)
+- [Table of Contents](#table-of-contents)
 - [Up and Running](#up-and-running)
   - [Service Dependencies](#service-dependencies)
   - [Environment Variables](#environment-variables)
+      - [Required environment variables](#required-environment-variables)
+      - [Optional environment variables](#optional-environment-variables)
   - [Available Images](#available-images)
-    - [Official image (stable and tested)](#official-image-(stable-and-tested))
-    - [Latest Release Image](#latest-release-image)
-    - [Specific Release Image](#specific-release-image)
-    - [Discovering existing releases](#discovering-existing-releases)
+  - [Official image (stable and tested)](#official-image-stable-and-tested)
+  - [Latest Release Image](#latest-release-image)
+  - [Specific Release Image](#specific-release-image)
+  - [Discovering existing releases](#discovering-existing-releases)
 - [Running for development](#running-for-development)
-  - [Docker Compose](#docker-compose)
-  - [Flask](#flask)
-  - [Celery/Redis](#celeryredis)
-  - [Postgres](#postgres)
+    - [Docker Compose](#docker-compose)
+    - [Flask](#flask)
+    - [Celery/Redis](#celeryredis)
+    - [Postgres](#postgres)
 - [Tests](#tests)
+    - [Manual Steps](#manual-steps)
+      - [Alembic](#alembic)
 
 # Up and Running 
 
