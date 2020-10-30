@@ -5,7 +5,7 @@ Reach out to us at stakers@audius.co for more details on incentives, support get
 ### Before running
 Running a hosted content node or discovery node, in addition to requiring compute and storage, requires the following:
 * a public DNS endpoint with SSL support
-* a stake of testnet Audius tokens (our team can provide if requested)
+* a stake of Audius tokens (our team can provide if requested)
 * operations support to enable high uptime and availability
 
 Minimum system requirements to operate a discovery node or content node:
@@ -22,7 +22,7 @@ The service provider quickstart guide can be [found here](https://github.com/Aud
 ### Registering a service
 **NOTE** - Every service requires a unique delegate wallet to register. Any request with a wallet currently registered on chain will be rejected. Please be sure to use unique wallets when running services and register delegate wallets in the dashboard. For more information please see https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart#wallet-management
 
-Once a service is up and running and your tokens have been distributed, in order to get it registered visit https://dashboard.audius.org with MetaMask configured with the wallet which stores your test Audius tokens.
+Once a service is up and running and your tokens have been distributed, in order to get it registered visit https://dashboard.audius.org with MetaMask configured with the wallet which stores your Audius tokens.
 
 1. Click on `Services`
 2. Click the `Register New Service` button (If you don't see this button, make sure Metamask is configured with Eth Mainnet and you have connected it to the dashboard site)
