@@ -29,9 +29,9 @@ For more details on the Audius architecture, see the [Audius protocol whitepaper
 
 | Service                                                        | Description                                                                                       
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------
-| [`Content-Node`](Content-Node-‐-Architecture)                  | Maintains the availability of users' content on IPFS including user metadata, images, and audio content
-| [`Discovery-Node`](Discovery-Node--‐-Architecture)      | Indexes and stores the contents of the audius contracts on the ethereum blockchain for clients to query via an API
-| [`identity-service`](Identity-Service)          | Stores encrypted auth ciphertexts, does Twitter oauth and relays transactions on behalf of users
+| [`Content-Node`](Content-Node:-Architecture)                  | Maintains the availability of users' content on IPFS including user metadata, images, and audio content
+| [`Discovery-Node`](Discovery-Node:-Architecture)      | Indexes and stores the contents of the audius contracts on the ethereum blockchain for clients to query via an API
+| [`Identity-Service`](Identity-Service:-Overview)          | Stores encrypted auth ciphertexts, does Twitter oauth and relays transactions on behalf of users
 
 ### Audius Smart Contracts & Libs
 

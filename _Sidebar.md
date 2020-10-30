@@ -3,7 +3,7 @@
   * [Staking Resources](https://github.com/AudiusProject/audius-protocol/wiki/Staking-Resources)
   * [Service Provider Quickstart](https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart)
 * Content-Node
-  * [How to Run](https://github.com/AudiusProject/audius-protocol/wiki/Content-Node:-Configuration-Details)
+  * [Configuration Details](https://github.com/AudiusProject/audius-protocol/wiki/Content-Node:-Configuration-Details)
   * [Architecture](https://github.com/AudiusProject/audius-protocol/wiki/Content-Node:-Architecture)
 * Discovery Node
   * [Configuration Details](https://github.com/AudiusProject/audius-protocol/wiki/Discovery-Node:-Configuration-Details)
