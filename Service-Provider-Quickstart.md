@@ -11,19 +11,17 @@ It's recommended that even if you have the same "owner wallet" for all your serv
 
 ## Content Node
 
-**Prerequisites**: must be running IPFS node. A script is provided for your convenience locally at [https://github.com/AudiusProject/audius-protocol/blob/master/libs/scripts/ipfs.sh](https://github.com/AudiusProject/audius-protocol/blob/master/libs/scripts/ipfs.sh). You can run it with the command `./libs/scripts/ipfs.sh up <container name>` The Kubernetes manifest comes with an IPFS deployment included
-
 Code available at [https://github.com/AudiusProject/audius-protocol/tree/master/creator-node](https://github.com/AudiusProject/audius-protocol/tree/master/creator-node)
 
 **Configs & environment variables**
 
 Full schema and explanation for all environment variables available at [https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/src/config.js](https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/src/config.js)
 
-[https://github.com/AudiusProject/audius-protocol/wiki/Content-Node-‐-How-to-run#environment-variables](https://github.com/AudiusProject/audius-protocol/wiki/Content-Node-%E2%80%90-How-to-run#environment-variables)
+[https://github.com/AudiusProject/audius-protocol/wiki/Content-Node:-Configuration-Details#environment-variables](https://github.com/AudiusProject/audius-protocol/wiki/Content-Node:-Configuration-Details#environment-variables)
 
 Default values are set in [https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/default-config.json](https://github.com/AudiusProject/audius-protocol/blob/master/creator-node/default-config.json)
 
-**How to run using Kubernetes**
+**How to Run in Production**
 
 Instructions to run the Content Node on Kubernetes are in the audius-k8s-manifests repo README
 
@@ -37,11 +35,11 @@ Code available at [https://github.com/AudiusProject/audius-protocol/tree/master/
 
 **Configs & environment variables**
 
-**NOTE** - env vars in discovery node are in the format `audius_<section>_<property>`. See wiki for full scheme and explanation for all variables at [https://github.com/AudiusProject/audius-protocol/wiki/Discovery-Node-‐-How-to-run#environment-variables](https://github.com/AudiusProject/audius-protocol/wiki/Discovery-Node-%E2%80%90-How-to-run#environment-variables)
+**NOTE** - env vars in discovery node are in the format `audius_<section>_<property>`. See wiki for full scheme and explanation for all variables at [https://github.com/AudiusProject/audius-protocol/wiki/Discovery-Node:-Configuration-Details#environment-variables](https://github.com/AudiusProject/audius-protocol/wiki/Discovery-Node:-Configuration-Details#environment-variables)
 
 Default values for environment variables available at  [https://github.com/AudiusProject/audius-protocol/blob/master/discovery-provider/default_config.ini](https://github.com/AudiusProject/audius-protocol/blob/master/discovery-provider/default_config.ini)
 
-**How to run using Kubernetes**
+**How to run in Production**
 
 Instructions to run the Discovery Node on Kubernetes are in the audius-k8s-manifests repo README
 
