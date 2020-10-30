@@ -12,7 +12,7 @@ Minimum system requirements to operate a discovery node or content node:
 * datacenter-quality internet connection (eg. AWS, GCP, or similar)
 * 16GB ram
 * 4 physical CPUs (or 8 if hyperthreaded. Must be recent, eg. 2015+ vintage from AMD/Intel)
-* 250GB SSD storage for discovery node (can start smaller but may need to monitor / increase over time)
+* 250GB SSD storage for discovery node
 * 2TB SSD storage for content node
 
 ### Running a node - quickstart
