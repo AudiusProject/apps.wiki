@@ -9,24 +9,24 @@ Running a hosted content node or discovery node, in addition to requiring comput
 Minimum system requirements to operate a discovery node or content node:
 * datacenter-quality internet connection (eg. AWS, GCP, or similar)
 * 16GB ram
-* 4 physical CPUs (or 8 if hyperthreaded. Must be recent, eg. 2015+ vintage from AMD/Intel)
+* 8 vCPUs (Must be recent, eg. 2015+ vintage from AMD/Intel)
 * 250GB SSD storage for discovery node or 2TB SSD storage for content node
 * Ubuntu 16.04 LTS or higher
 
 ### Running a node
 #### Wallet Management
-Before running a service, it's important to understand wallet management. There are two kinds of wallets: "owner wallets" and "delegate wallets". Owner wallets are generally the wallets holding AUDIO tokens and are the source where token stake for services come from. "Delegate wallets" are wallets that are registered on chain and also exposed to your service via environment variables. A public key and signature is returned from each service based on the delegate wallet. The private key is never returned in responses.
+Before running a service, it's important to understand wallet management. There are two kinds of wallets: "owner wallets" and "delegate wallets". Owner wallets are generally the wallets holding AUDIO tokens and are the source where tokens are staked from. "Delegate wallets" are wallets that are registered on chain and also exposed to your service via environment variables. A public key and signature is returned from each service based on the delegate wallet. The private key is never returned in responses.
 
-The intention is to be able to verify identity of a service based on the wallet registered on chain. This allows services to self identity as well as verify the identity of other nodes in the system. Having two separate wallets for holding tokens vs establishing identity keeps the separation between a wallet with value vs a functional wallet.
+The intention is to be able to verify identity of a service based on the wallet registered on chain. This allows services to prove their own identity as well as verify the identity of other nodes in the system. Having two separate wallets for holding tokens vs establishing identity keeps the separation between a wallet with value vs a functional wallet.
 
-It's recommended that even if you have the same "owner wallet" for all your services, you use a distinct "delegate wallet" for each service.
+It's recommended that even if you have the same "owner wallet" for all your services, but use a distinct "delegate wallet" for each service.
 
-To set this value on a content node, see the [instructions here](https://github.com/AudiusProject/audius-k8s-manifests#run).
+To set these values on a content node, see the [instructions here](https://github.com/AudiusProject/audius-k8s-manifests#run).
 
-To set this on a discovery node, see the [instructions here](https://github.com/AudiusProject/audius-k8s-manifests#run-1).
+To set these ons a discovery node, see the [instructions here](https://github.com/AudiusProject/audius-k8s-manifests#run-1).
 
 #### Running a node
-The guide to setting up an Audius node can be [found here](https://github.com/AudiusProject/audius-k8s-manifests) to help you understand the basics of running a service.
+The guide to setting up an Audius node can be [found here](https://github.com/AudiusProject/audius-k8s-manifests).
 
 
 ### Registering a service
