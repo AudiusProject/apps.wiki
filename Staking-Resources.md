@@ -3,7 +3,7 @@ Service providers can run a hosted content node or discovery node and register i
 ### Before running
 Running a hosted content node or discovery node, in addition to requiring compute and storage, requires the following:
 * a public DNS endpoint with SSL support
-* a stake of AUDIO tokens (our team can help, see note [here](#registering-a-service))
+* a stake of AUDIO tokens (our team can help, see note below in [registering a service](#registering-a-service))
 * operations support to enable high uptime and availability
 
 Minimum system requirements to operate a discovery node or content node:
@@ -30,11 +30,13 @@ The guide to setting up an Audius node can be [found here](https://github.com/Au
 
 
 ### Registering a service
-Once you have the service running, the next step is registering the node on the [dashboard](https://dashboard.audius.org). 
-
 **NOTE** - Registering a node requires AUDIO tokens. There is a grant system to support nodes on the network, reach out [here](https://docs.google.com/forms/d/e/1FAIpQLSf91KZdBdDlJrx6nLR3k6g4uL0PSg9QuR4FxMabEI6gGdlA6A/viewform) once you have a node running if you'd like to apply for a grant.
 
- One your node is running and your tokens have been distributed, visit https://dashboard.audius.org with MetaMask configured with the wallet that stores your AUDIO tokens. 
+Once you have the service running, the next step is registering the node on the [dashboard](https://dashboard.audius.org). 
+
+Before registering, it's also recommended service providers subscribe to our [email list here](https://audius.us18.list-manage.com/subscribe?u=f351897a27ff0a641b8acd9ab&id=82efd81b43) where we send out updates on new features, breaking changes and all other updates.
+
+One your node is running and your tokens have been distributed, visit https://dashboard.audius.org with MetaMask configured with the wallet that stores your AUDIO tokens. 
 
 1. Click on `Services`
 2. Click the `Register New Service` button (If you don't see this button, make sure Metamask is configured with Eth Mainnet and you have connected it to the dashboard site)
