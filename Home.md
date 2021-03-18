@@ -42,4 +42,4 @@ For more details on the Audius architecture, see the [Audius protocol whitepaper
 | [`eth-contracts`](https://github.com/AudiusProject/audius-protocol/tree/master/eth-contracts) | The ethereum smart contracts being developed for the audius streaming protocol
 
 ### Service Provider Quickstart
-If you're a service provider, a quickstart guide to running services on Audius can be found [here](https://github.com/AudiusProject/audius-protocol/wiki/Service-Provider-Quickstart)
+If you're a service provider, a quickstart guide to running services on Audius can be found [here](https://github.com/AudiusProject/audius-protocol/wiki/Staking-Resources)
