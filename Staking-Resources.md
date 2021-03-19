@@ -30,7 +30,7 @@ The guide to setting up an Audius node can be [found here](https://github.com/Au
 
 
 ### Registering a service
-**NOTE** - Registering a node requires AUDIO tokens. There is a grant system to support nodes on the network, reach out [here](https://docs.google.com/forms/d/e/1FAIpQLSf91KZdBdDlJrx6nLR3k6g4uL0PSg9QuR4FxMabEI6gGdlA6A/viewform) once you have a node running if you'd like to apply for a grant.
+**NOTE** - Registering a node requires a minimum of 200,000 AUDIO tokens per node. There is a grant system to support nodes on the network, reach out [here](https://docs.google.com/forms/d/e/1FAIpQLSf91KZdBdDlJrx6nLR3k6g4uL0PSg9QuR4FxMabEI6gGdlA6A/viewform) once you have a node running if you'd like to apply for a grant.
 
 Before registering, it's also recommended service providers subscribe to our [email list here](https://audius.us18.list-manage.com/subscribe?u=f351897a27ff0a641b8acd9ab&id=82efd81b43) where we send out updates on new features, breaking changes and all other updates.
 
