@@ -280,7 +280,15 @@ For a complete architecture overview see the [Discovery node architecture](Disco
 # Tests
 * Discovery node tests are written using the pytest framework, with fixtures provided for convenience in `tests\conftest.py`
 * Cases are autodiscovered by pytest in files labeled `tests\test_*` 
-* Reference more information under [Useful links](#links) 
+* Reference more information under [Useful links](#links)
+
+### Running Tests
+
+A few flags are available for our development scripts, they are:
+
+* `FIX_LINT=1 discovery-provider/scripts/lint.sh` will fix your lint errors
+* `VERBOSE=1 discovery-provider/scripts/test.sh` will show you set -x output (useful for debugging)
+* `SKIP_TESTS=1 discovery-provider/scripts/test.sh` will startup the infrastructure, but let you manually run your tests
 
 ### Manual Steps
 
