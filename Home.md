@@ -1,5 +1,5 @@
 
-# 🛑 Please see the most up-to-date docs at [docs.audius.org](docs.audius.org)
+# 🛑 Please see the most up-to-date docs at [docs.audius.org](https://docs.audius.org)
 
 
 Audius is a decentralized, community-owned and artist-controlled music-sharing protocol. Audius provides a blockchain-based alternative to SoundCloud to help artists publish and monetize their work and distribute it directly to fans.
